@@ -91,9 +91,11 @@
     display: grid;
     grid-template-columns: 1fr auto 1fr;
   }
-  .navInner > :first-child { justify-self: start; }
-  .navInner > :nth-child(2) { justify-self: center; }
-  .navInner > :last-child { justify-self: end; }
+  /* Por classe (não por posição): o hambúrguer fica display:none no desktop,
+     então alinhar por :last-child desalinharia os CTAs. */
+  .brand { justify-self: start; }
+  .navLinks { justify-self: center; }
+  .navCta { justify-self: end; display: flex; }
 }
 .nav[data-scrolled] .navInner { height: 3.75rem; }
 
@@ -139,10 +141,6 @@
   margin-left: -0.625rem; /* fecha o gap do .brand quando o texto some */
   pointer-events: none;
 }
-/* Mobile: só o símbolo da marca — o wordmark espremeria os CTAs e seria cortado */
-@media (max-width: 599px) {
-  .brandWord { display: none; }
-}
 .navLinks {
   display: none;
   gap: 2rem;
@@ -161,7 +159,7 @@
 }
 .navLink:hover { color: var(--ds-ink); }
 .navCta {
-  display: flex;
+  display: none; /* mobile: Entrar/Criar conta vão pro menu hambúrguer */
   gap: 0.375rem;
   align-items: center;
 }
@@ -176,6 +174,58 @@
   transition: color 200ms ease;
 }
 .navSignIn:hover { color: var(--ds-ink); }
+
+/* ── Hambúrguer + menu mobile ────────────────────────────────────────────── */
+.navHamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--ds-ink);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.navHamburger:hover { background: color-mix(in oklab, var(--ds-ink) 8%, transparent); }
+@media (min-width: 768px) {
+  .navHamburger { display: none; }
+}
+
+.navMobile {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.5rem 1.25rem;
+  border-top: 1px solid var(--ds-hairline);
+  background: rgb(242 244 247 / 0.98);
+  backdrop-filter: blur(10px);
+}
+@media (min-width: 768px) {
+  .navMobile { display: none; }
+}
+.navMobileLink {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ds-text);
+  text-decoration: none;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--ds-hairline) 60%, transparent);
+}
+.navMobileLink:hover { color: var(--ds-green-deep); }
+.navMobileActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+.navMobileActions .btn {
+  width: 100%;
+  justify-content: center;
+}
 
 /* Variante compacta do botão primário para a nav */
 .navCta .btn {
