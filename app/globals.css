@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* ── Sonorum design tokens ───────────────────────────────────────────────────
+   Marca: azul #2B4C79 (primary 600) · verde #7CC99B (accent 400) · branco.
+   Escala completa para permitir re-branding por escola (Premium) no futuro.    */
+@theme {
+  --color-brand-50: #eff3f8;
+  --color-brand-100: #dae2ee;
+  --color-brand-200: #b5c4dc;
+  --color-brand-300: #8aa2c4;
+  --color-brand-400: #5b7ba6;
+  --color-brand-500: #3d5d8a;
+  --color-brand-600: #2b4c79;
+  --color-brand-700: #243f64;
+  --color-brand-800: #1e3350;
+  --color-brand-900: #182840;
+  --color-brand-950: #0f1a29;
+
+  --color-accent-50: #eefaf2;
+  --color-accent-100: #d6f2e0;
+  --color-accent-200: #b0e6c6;
+  --color-accent-300: #7cc99b;
+  --color-accent-400: #7cc99b;
+  --color-accent-500: #4fae78;
+  --color-accent-600: #3a925f;
+  --color-accent-700: #2f744d;
+  --color-accent-800: #295c40;
+  --color-accent-900: #234c36;
+
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2f7;
+  --color-ink: #182840;
+  --color-ink-muted: #5b6b82;
+  --color-hairline: #dde4ee;
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-brand: 0 10px 30px -12px rgb(43 76 121 / 0.45);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  /* Rolagem suave em links de âncora; scroll-padding-top compensa o header
+     sticky da LP para o destino não ficar escondido por trás dele. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Acessibilidade: respeita preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
