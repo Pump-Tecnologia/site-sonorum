@@ -66,7 +66,7 @@ export function Features() {
               <ul className={styles.featureList}>
                 <li><IconCheck /> Cobranças por plano de matrícula</li>
                 <li><IconCheck /> Status: pendente, pago, atrasado</li>
-                <li><IconCheck /> Relatório de repasse por professor</li>
+                <li><IconCheck /> Visão do mês: recebido e a receber</li>
               </ul>
             </div>
             <div className={styles.featureVisual}>

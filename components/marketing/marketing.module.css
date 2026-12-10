@@ -12,43 +12,44 @@
    ──────────────────────────────────────────────────────────────────────────── */
 
 .page {
-  /* Paleta do design system */
-  --ds-ink: #1F3A5F;
-  --ds-ink-deep: #142844;
-  --ds-green: #63C08F;
-  --ds-green-soft: #A8DCC1;
-  --ds-green-deep: #4FAB78;
-  --ds-canvas: #F2F4F7;
+  /* Paleta do app e da página de lançamento (tokens --sn-* em globals.css).
+     Os nomes --ds-* ficam para o blog, que ainda usa este módulo. */
+  --ds-ink: var(--sn-ink);
+  --ds-ink-deep: var(--sn-ink-strong);
+  --ds-green: var(--sn-green);
+  --ds-green-soft: var(--sn-mint-hover);
+  --ds-green-deep: var(--sn-ink-soft);
+  --ds-canvas: #f4f8f5;
   --ds-surface: #FFFFFF;
-  --ds-text: #2B2E34;
-  --ds-text-muted: #6B7480;
-  --ds-hairline: #E4E8EF;
+  --ds-text: var(--sn-ink-strong);
+  --ds-text-muted: var(--sn-text-muted);
+  --ds-hairline: #dfe9e3;
 
   /* Aliases internos do módulo */
   --c-brand: var(--ds-ink);
   --c-brand-700: var(--ds-ink-deep);
-  --c-brand-50: #EAF0F7;
-  --c-brand-100: #D5E0EE;
-  --c-accent-100: #E8F5EE;
-  --c-accent-800: #1F5C3A;
+  --c-brand-50: #f2f9f4;
+  --c-brand-100: var(--sn-mint-soft);
+  --c-accent-100: var(--sn-mint-soft);
+  --c-accent-800: var(--sn-success);
 
-  /* Tipografia */
+  /* Tipografia: só Figtree, como no app */
   --font-display: var(--font-sans), system-ui, sans-serif;
-  --font-body: var(--font-poppins), system-ui, sans-serif;
+  --font-body: var(--font-sans), system-ui, sans-serif;
 
   /* Raios e sombras suaves */
-  --r-sm: 0.5rem;
+  --r-sm: 0.625rem;
   --r-md: 0.875rem;
-  --r-lg: 1.125rem;
-  --r-xl: 1.5rem;
+  --r-lg: 1.25rem;
+  --r-xl: 1.75rem;
 
-  --shadow-soft: 0 8px 24px -10px rgb(31 58 95 / 0.12);
-  --shadow-card: 0 18px 40px -16px rgb(31 58 95 / 0.18);
-  --shadow-elev: 0 30px 60px -20px rgb(20 40 68 / 0.28);
+  --shadow-soft: 0 8px 24px -10px rgb(37 70 60 / 0.12);
+  --shadow-card: 0 18px 40px -16px rgb(37 70 60 / 0.16);
+  --shadow-elev: 0 30px 60px -20px rgb(28 54 46 / 0.26);
 
   font-family: var(--font-body);
   color: var(--ds-text);
-  background: var(--ds-canvas);
+  background: #fff;
 }
 
 .container {
@@ -941,7 +942,7 @@
 }
 .planCtaPrimary:hover { background: var(--ds-ink-deep); }
 
-/* Plano sob medida — faixa abaixo dos 3 cards, sobre o fundo escuro da seção */
+/* Faixa de destaque abaixo dos 3 cards (Sob medida), sobre o fundo escuro da seção */
 .planCustom {
   position: relative;
   margin-top: 1.5rem;
@@ -988,6 +989,33 @@
   color: color-mix(in oklab, #fff 75%, transparent);
 }
 .planCustom .btn { flex-shrink: 0; }
+
+/* Planos do professor autônomo (Solo / Solo Pro): intro + par de cards menor
+   que o grid principal de 3 colunas, reaproveitando .planCard/.planCardFeatured. */
+.soloIntro {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+}
+.soloIntro p {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+.soloCards {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+  .soloCards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .soloCards { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ── CTA final ───────────────────────────────────────────────────────────── */
 .ctaSection { padding-block: 6rem; background: var(--ds-canvas); }

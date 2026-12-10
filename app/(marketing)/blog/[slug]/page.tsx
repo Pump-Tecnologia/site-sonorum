@@ -1,52 +1,62 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import { Children, isValidElement, type ComponentProps, type ReactNode } from 'react'
 
-import { getAllPosts, getPostBySlug, formatDate } from '@/lib/blog'
-import { PostProgress } from '@/components/marketing/PostProgress'
-import styles from '@/components/marketing/marketing.module.css'
-import blog from '@/components/marketing/blog.module.css'
+import { ArticleToc, ArticleTocMobile } from '@/components/blog/ArticleToc'
+import b from '@/components/blog/blog.module.css'
+import { PostCard } from '@/components/blog/PostCard'
+import { PostMeta } from '@/components/blog/PostMeta'
+import { ReadingProgress } from '@/components/blog/ReadingProgress'
+import { FinalCta } from '@/components/landing/FinalCta'
+import { IconArrowRight, IconChevronRight } from '@/components/landing/icons'
+import landing from '@/components/landing/landing.module.css'
+import { REGISTER_URL } from '@/components/landing/links'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { extractHeadings, getAllPosts, getPostBySlug, getRelatedPosts, headingId } from '@/lib/blog'
+import { blogPostingJsonLd, breadcrumbJsonLd, postMetadata } from '@/lib/seo'
 import { appUrl } from '@/lib/site'
 
 interface Props {
   params: Promise<{ slug: string }>
 }
 
-/* ── Gradiente por categoria (espelha os thumbnails da listagem) ── */
-const CATEGORY_THEME: Record<string, { gradient: string; icon: string }> = {
-  Gestão:      { gradient: 'linear-gradient(135deg, #1F3A5F 0%, #2d5a8e 100%)', icon: '📋' },
-  Financeiro:  { gradient: 'linear-gradient(135deg, #163d26 0%, #2e7d52 100%)', icon: '💰' },
-  Crescimento: { gradient: 'linear-gradient(135deg, #1a2a4a 0%, #1d4ed8 100%)', icon: '📈' },
-}
-const DEFAULT_THEME = { gradient: 'linear-gradient(135deg, #1F3A5F 0%, #2d5a8e 100%)', icon: '📝' }
+// Só existem os artigos gerados no build; qualquer outro endereço dá 404.
+export const dynamicParams = false
 
-/* ── Extrai H2s do conteúdo MDX para o TOC ── */
-function extractHeadings(content: string): { id: string; text: string }[] {
-  const matches = [...content.matchAll(/^## (.+)$/gm)]
-  return matches.map((m) => {
-    const text = m[1].trim()
-    const id = text
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-    return { id, text }
-  })
-}
-
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
-  if (!post) return {}
-  return {
-    title: `${post.title} — Sonorum`,
-    description: post.description,
-  }
+  return post ? postMetadata(post) : {}
+}
+
+// Texto puro de um título do MDX (pode ter negrito ou link dentro).
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(textOf).join('')
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children)
+  return Children.toArray(node).map(textOf).join('')
+}
+
+const MDX_COMPONENTS = {
+  // H2 com âncora: o sumário usa a mesma função para montar os links.
+  h2: ({ children, ...props }: ComponentProps<'h2'>) => (
+    <h2 id={headingId(textOf(children))} {...props}>{children}</h2>
+  ),
+  // Cadastro é no app; links internos seguem com o Link do Next; só sites de
+  // fora abrem em outra aba. Âncora, e-mail e telefone ficam como estão.
+  a: ({ href = '', children, ...props }: ComponentProps<'a'>) => {
+    if (href.startsWith('/register')) return <a href={appUrl(href)} {...props}>{children}</a>
+    if (href.startsWith('/') && !href.startsWith('//')) return <Link href={href} {...props}>{children}</Link>
+    if (/^(https?:)?\/\//.test(href)) return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>
+    return <a href={href} {...props}>{children}</a>
+  },
 }
 
 export default async function PostPage({ params }: Props) {
@@ -54,148 +64,87 @@ export default async function PostPage({ params }: Props) {
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
-  const theme = CATEGORY_THEME[post.category] ?? DEFAULT_THEME
   const headings = extractHeadings(post.content)
-
-  /* Posts relacionados: mesma categoria, excluindo o atual, máx 2 */
-  const related = getAllPosts()
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 2)
+  const related = getRelatedPosts(post)
 
   return (
     <>
-      <PostProgress />
+      <JsonLd
+        data={[
+          blogPostingJsonLd(post),
+          breadcrumbJsonLd([
+            { name: 'Início', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
+      <ReadingProgress targetId="artigo" />
 
-      {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section
-        className={blog.postHero}
-        style={post.coverImage ? undefined : { background: theme.gradient }}
-      >
-        {post.coverImage ? (
-          <>
-            <Image
-              src={post.coverImage}
-              alt=""
-              fill
-              priority
-              className={blog.postHeroImg}
-              sizes="100vw"
-            />
-            <div className={blog.postHeroOverlay} aria-hidden />
-          </>
-        ) : (
-          <div className={blog.heroRing} aria-hidden />
-        )}
+      <article id="artigo">
+        <header className={b.top}>
+          <div className={landing.container}>
+            <nav aria-label="Você está em">
+              <ol className={b.crumbs}>
+                <li><Link href="/">Início</Link><IconChevronRight size={14} /></li>
+                <li><Link href="/blog">Blog</Link></li>
+              </ol>
+            </nav>
 
-        <div className={`${styles.container} ${blog.postHeroContent}`}>
-          {/* Breadcrumb */}
-          <nav className={blog.postBreadcrumb} aria-label="Navegação de migalhas">
-            <Link href="/blog">← Blog</Link>
-            <span aria-hidden>·</span>
-            <span>{post.category}</span>
-          </nav>
+            <h1 className={b.postTitle}>{post.title}</h1>
+            <p className={b.postLead}>{post.description}</p>
 
-          {/* Badge */}
-          <p className={blog.postHeroBadge}>{post.category}</p>
+            <div className={b.byline}>
+              <span className={b.author}>
+                <span className={b.avatar}><Image src="/brand/logo-vazado.png" alt="" width={24} height={24} /></span>
+                {post.author}
+              </span>
+              <PostMeta date={post.date} readingTime={post.readingTime} category={post.category} />
+            </div>
 
-          {/* Título */}
-          <h1 className={blog.postHeroTitle}>{post.title}</h1>
-
-          {/* Descrição */}
-          <p className={blog.postHeroDesc}>{post.description}</p>
-
-          {/* Autor chip */}
-          <div className={blog.postHeroAuthor}>
-            <span className={blog.postHeroAvatar}>{post.author.charAt(0)}</span>
-            <span className={blog.postHeroAuthorName}>{post.author}</span>
-            <span className={blog.postHeroMetaSep} aria-hidden>·</span>
-            <span>{formatDate(post.date)}</span>
-            <span className={blog.postHeroMetaSep} aria-hidden>·</span>
-            <span>{post.readingTime} min de leitura</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Corpo ────────────────────────────────────────────────────────── */}
-      <section className={blog.postBody}>
-        <div className={styles.container}>
-          <div className={blog.postLayout}>
-
-            {/* Prose */}
-            <article className={blog.prose}>
-              <MDXRemote source={post.content} />
-
-              {/* Rodapé do artigo */}
-              <div className={blog.postFooter}>
-                <Link href="/blog" className={blog.backLink}>
-                  ← Voltar ao blog
-                </Link>
+            {post.coverImage ? (
+              <div className={b.cover}>
+                <Image src={post.coverImage} alt="" fill priority sizes="(max-width: 1260px) 100vw, 1180px" />
               </div>
-            </article>
+            ) : null}
+          </div>
+        </header>
 
-            {/* Sidebar */}
-            <aside className={blog.postSidebar}>
-              {/* TOC */}
-              {headings.length > 0 && (
-                <div className={blog.widget}>
-                  <p className={blog.widgetTitle}>Neste artigo</p>
-                  <ol className={blog.tocList}>
-                    {headings.map((h) => (
-                      <li key={h.id}>
-                        <a href={`#${h.id}`} className={blog.tocItem}>
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+        <div className={b.body}>
+          <div className={`${landing.container} ${b.bodyGrid}`}>
+            <div>
+              <ArticleTocMobile headings={headings} />
+              <div className={b.prose}>
+                <MDXRemote source={post.content} components={MDX_COMPONENTS} />
+              </div>
+            </div>
 
-              {/* CTA */}
-              <div className={blog.sidebarCta}>
-                <p className={blog.sidebarCtaLabel}>Experimente grátis</p>
-                <p className={blog.sidebarCtaTitle}>
-                  Gerencie sua escola de música com o Sonorum
-                </p>
-                <p className={blog.sidebarCtaText}>
-                  Agenda, financeiro, comunicação com alunos — tudo em um lugar só.
-                </p>
-                <Link href={appUrl('/register')} className={blog.sidebarCtaBtn}>
-                  Criar conta grátis →
-                </Link>
+            <aside className={b.aside} aria-label="Sumário e cadastro">
+              <ArticleToc headings={headings} />
+              <div className={b.cta}>
+                <p className={b.ctaTitle}>Organize sua escola no Sonorum</p>
+                <p className={b.ctaText}>Agenda, alunos e mensalidades num lugar só. Comece grátis, sem cartão de crédito.</p>
+                <a href={REGISTER_URL} className={`${landing.btn} ${landing.btnMint} ${b.ctaButton}`}>
+                  Criar conta grátis <IconArrowRight size={18} />
+                </a>
               </div>
             </aside>
           </div>
         </div>
-      </section>
+      </article>
 
-      {/* ── Posts relacionados ────────────────────────────────────────────── */}
-      {related.length > 0 && (
-        <section className={blog.relatedSection}>
-          <div className={styles.container}>
-            <p className={blog.relatedLabel}>Continue lendo</p>
-            <div className={blog.relatedGrid}>
-              {related.map((p) => {
-                const rt = CATEGORY_THEME[p.category] ?? DEFAULT_THEME
-                return (
-                  <Link key={p.slug} href={`/blog/${p.slug}`} className={blog.relatedCard}>
-                    <div className={blog.relatedThumb} style={p.coverImage ? undefined : { background: rt.gradient }}>
-                      {p.coverImage ? (
-                        <Image src={p.coverImage} alt="" fill sizes="320px" className={blog.relatedThumbImg} />
-                      ) : null}
-                    </div>
-                    <div className={blog.relatedBody}>
-                      <p className={blog.relatedCat}>{p.category}</p>
-                      <p className={blog.relatedTitle}>{p.title}</p>
-                      <p className={blog.relatedMeta}>{formatDate(p.date)} · {p.readingTime} min</p>
-                    </div>
-                  </Link>
-                )
-              })}
+      {related.length > 0 ? (
+        <section className={b.related} aria-labelledby="continue-lendo">
+          <div className={landing.container}>
+            <h2 id="continue-lendo" className={b.gridHead}>Continue lendo</h2>
+            <div className={b.grid}>
+              {related.map((item) => <PostCard key={item.slug} post={item} />)}
             </div>
           </div>
         </section>
-      )}
+      ) : null}
+
+      <FinalCta />
     </>
   )
 }

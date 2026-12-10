@@ -4,9 +4,8 @@ const ITEMS = [
   'Agendamento inteligente',
   'Controle de mensalidades',
   'Portal do aluno',
-  'Relatórios de desempenho',
+  'Relatório de cada aula',
   'Biblioteca pedagógica',
-  'Repasse de professores',
   'Multi-professor',
 ]
 

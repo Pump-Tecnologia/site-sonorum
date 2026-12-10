@@ -1,0 +1,95 @@
+/* Fundador: faixa escura de ponta a ponta. A foto da aula fica à direita e se
+   dissolve no escuro pelas bordas, sem moldura; o depoimento fica à esquerda.
+   Ao rolar, a faixa abre da largura do conteúdo até as bordas da janela e,
+   na saída, fecha de novo. */
+
+.band {
+  /* Recuo lateral da faixa fechada: igual ao do conteúdo da página. */
+  --closed: max(var(--gutter), calc((100% - var(--max)) / 2));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(88px, 9vw, 150px);
+  color: var(--sn-on-ink);
+  /* Mais escuro atrás da foto, para a parede da sala sumir no fundo. */
+  background:
+    radial-gradient(ellipse 45% 70% at 0% 0%, #50826a52, transparent 70%),
+    linear-gradient(90deg, var(--sn-ink-strong) 30%, #11211c 68%);
+}
+
+/* ── A foto, sem moldura ────────────────────────────────────────────────── */
+.photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(62%, 920px);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 38%),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 38%),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
+
+/* ── O depoimento ───────────────────────────────────────────────────────── */
+.copy { max-width: min(34rem, 46%); }
+.copy .title { color: var(--sn-on-ink); }
+.copy .title span { display: block; color: var(--sn-mint); }
+
+.figure { margin-top: clamp(24px, 3vw, 36px); }
+.quote {
+  font-size: clamp(1.2rem, 1rem + .75vw, 1.65rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--sn-on-ink-muted);
+  text-wrap: pretty;
+}
+.quote strong { font-weight: 600; color: var(--sn-on-ink); }
+.author { margin-top: clamp(22px, 2.4vw, 32px); }
+.author strong { display: block; font-size: 16px; font-weight: 600; color: var(--sn-on-ink); }
+.author span { display: block; margin-top: 2px; font-size: 14.5px; color: var(--sn-on-ink-muted); }
+
+/* ── Celular e tablet: a foto em cima, de borda a borda, e o texto embaixo,
+   subindo um pouco sobre a parte que já sumiu no escuro ──────────────────── */
+@media (max-width: 959px) {
+  .band { padding-block: 0 clamp(64px, 12vw, 96px); }
+  .photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-height: 70svh;
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  }
+  .copy { max-width: 36rem; margin-top: clamp(-56px, -7vw, -28px); }
+}
+
+/* ── Ao rolar ───────────────────────────────────────────────────────────── */
+@supports (animation-timeline: view()) {
+  /* Abre ao entrar e fecha ao sair. O fechamento só vale a partir da saída
+     (sem preencher para trás), senão ele cobriria a abertura. */
+  .band {
+    animation: open linear both, close linear forwards;
+    animation-timeline: view(), view();
+    animation-range: entry 0% entry 85%, exit 15% exit 100%;
+  }
+  /* A foto chega um pouco ampliada e assenta. */
+  .photo img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+  /* Título, depoimento e nome sobem um depois do outro, cada um quando entra. */
+  .title, .quote, .author { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
+
+  /* Reduzir movimento: a faixa já vem aberta; a foto e o texto só aparecem. */
+  @media (prefers-reduced-motion: reduce) {
+    .band { animation: none; }
+    .photo img, .title, .quote, .author { animation-name: appear; }
+  }
+}
+@keyframes open { from { clip-path: inset(0 var(--closed) round 40px); } to { clip-path: inset(0 0 round 0); } }
+@keyframes close { from { clip-path: inset(0 0 round 0); } to { clip-path: inset(0 var(--closed) round 40px); } }
+@keyframes settle { from { scale: 1.12; } to { scale: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes appear { from { opacity: 0; } }

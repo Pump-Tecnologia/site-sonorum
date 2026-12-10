@@ -1,0 +1,75 @@
+/* Chamada final: faixa de menta de ponta a ponta, sem quadro e sem pauta.
+   "Sua escola." fica à esquerda e "No seu ritmo." à direita, um degrau abaixo.
+   Quando a faixa entra na tela, as duas frases chegam de lados opostos e se
+   encontram, uma vez só. O botão
+   volta para a margem esquerda, onde o olho começa a linha seguinte, como o
+   botão da abertura. */
+
+.band {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(96px, 11vw, 180px);
+  background:
+    radial-gradient(ellipse 55% 90% at 88% 100%, #7cc99b66, transparent 70%),
+    radial-gradient(ellipse 40% 70% at 0% 0%, #ffffffb3, transparent 70%),
+    var(--sn-mint-soft);
+}
+
+/* Duas colunas: a da direita tem a largura da segunda frase, que fica rente
+   à margem direita. O título usa as mesmas colunas (subgrid). */
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+
+.title {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  font-size: clamp(3rem, 1.2rem + 6.4vw, 7.5rem);
+  line-height: .98;
+  letter-spacing: -0.055em;
+}
+.first { grid-column: 1 / -1; justify-self: start; font-weight: 600; color: var(--sn-ink); }
+.second { grid-column: 2; justify-self: start; font-weight: 400; color: var(--sn-green); }
+
+.action {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.button { min-height: 58px; padding: 0 28px; font-size: 16px; }
+.note { font-size: 15px; color: var(--sn-ink-strong); }
+
+/* Celular: a segunda frase recua um pouco e o botão ocupa a largura toda. */
+@media (max-width: 679px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .title { grid-template-columns: minmax(0, 1fr); }
+  .second { grid-column: 1; padding-left: .9em; }
+  .action { grid-column: 1; justify-self: stretch; flex-direction: column; align-items: stretch; text-align: center; }
+}
+
+/* ── Ao entrar na tela: as frases chegam de lados opostos ───────────────── */
+/* O componente marca a faixa como "waiting" enquanto ela está abaixo da tela
+   e como "in" quando um terço dela aparece. Sem JavaScript, nada fica escondido. */
+.band[data-stage='waiting'] .first,
+.band[data-stage='waiting'] .second,
+.band[data-stage='waiting'] .action { opacity: 0; }
+
+.band[data-stage='in'] .first { animation: from-left 1s var(--sn-ease) both; }
+.band[data-stage='in'] .second { animation: from-right 1s var(--sn-ease) .08s both; }
+.band[data-stage='in'] .action { animation: rise .7s var(--sn-ease) .5s both; }
+
+/* Reduzir movimento: as frases aparecem uma depois da outra, no lugar. */
+@media (prefers-reduced-motion: reduce) {
+  .band[data-stage='in'] .first,
+  .band[data-stage='in'] .second,
+  .band[data-stage='in'] .action { animation-name: appear; }
+  .band[data-stage='in'] .second { animation-delay: .25s; }
+}
+@keyframes from-left { from { opacity: 0; translate: -45% 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes from-right { from { opacity: 0; translate: 45% 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes appear { from { opacity: 0; } }

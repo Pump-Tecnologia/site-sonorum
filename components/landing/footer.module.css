@@ -1,0 +1,37 @@
+/* Rodapé em duas linhas: a marca e as seções em cima; embaixo, menor e mais
+   claro, o ano, as páginas legais e o Instagram. Sem colunas, sem fios e sem
+   movimento: é a parte da página que só precisa estar à mão. */
+
+.footer { padding: clamp(48px, 5vw, 72px) 0 clamp(24px, 3vw, 36px); }
+.inner { display: grid; gap: clamp(32px, 4vw, 48px); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.nav a { display: inline-block; padding: 8px 0; font-size: 15px; font-weight: 500; color: var(--sn-ink); transition: color .2s; }
+.nav a:hover { color: var(--sn-green); }
+
+.bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 13.5px; color: var(--sn-text-subtle); }
+.legal { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.legal a { display: inline-block; padding: 6px 0; color: var(--sn-text-subtle); transition: color .2s; }
+.legal a:hover { color: var(--sn-ink); }
+.social { display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; border-radius: 50%; color: var(--sn-ink-soft); background: var(--sn-mint-soft); transition: background .2s; }
+.social:hover { background: var(--sn-mint-hover); }
+
+.nav a:focus-visible, .legal a:focus-visible, .social:focus-visible { outline: 2px solid var(--sn-green); outline-offset: 2px; border-radius: 6px; }
+
+/* Celular: as seções em duas colunas, fáceis de tocar; o Instagram vai para
+   o lado do ano. */
+@media (max-width: 599px) {
+  .top { flex-direction: column; align-items: flex-start; }
+  .top > nav { align-self: stretch; }
+  .nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; column-gap: 16px; }
+  .nav a { padding: 11px 0; font-size: 16px; }
+  .bottom { display: grid; grid-template-columns: 1fr auto; row-gap: 4px; }
+  .bottom p { grid-row: 1; }
+  .social { grid-row: 1; grid-column: 2; }
+  .legal { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a, .legal a, .social { transition: none; }
+}

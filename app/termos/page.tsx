@@ -1,11 +1,12 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Termos de Serviço — Sonorum',
+  title: { absolute: 'Termos de Serviço do Sonorum' },
   description: 'Termos e condições de uso da plataforma Sonorum.',
+  alternates: { canonical: '/termos' },
 }
 
-const UPDATED = '6 de junho de 2026'
+const UPDATED = '3 de dezembro de 2026'
 const CONTACT = 'contato@sonorum.com.br'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -27,7 +28,7 @@ export default function TermsOfServicePage() {
 
       <div className="mt-4 text-[0.95rem] leading-relaxed text-ink-muted">
         <p>
-          Estes Termos regem o uso do Sonorum, uma plataforma de gestão para escolas de música
+          Estes Termos regem o uso do Sonorum, uma plataforma de gestão para escolas de música e professores autônomos
           (agenda de aulas, alunos, professores, planos, cobranças e integrações). Ao criar uma conta
           ou usar a plataforma, você concorda com estes Termos.
         </p>
@@ -61,11 +62,12 @@ export default function TermsOfServicePage() {
 
       <Section title="4. Pagamentos">
         <p>
-          Os planos pagos da plataforma são cobrados conforme apresentado no momento da contratação. As
-          cobranças que a escola faz aos seus alunos (PIX ou cartão, conforme o caso) ocorrem entre a
+          Os planos pagos da plataforma são cobrados conforme apresentado no momento da contratação, com
+          o pagamento processado pela Asaas. As cobranças que a escola faz aos seus alunos ocorrem entre a
           escola e o aluno: <strong className="text-ink">o pagamento é recebido diretamente pela escola</strong>,
-          por meio da chave PIX ou gateway que ela configurar — o Sonorum não intermedia esses valores.
-          A escola é responsável por suas obrigações fiscais e contratuais com os alunos.
+          por PIX na chave que ela configurar, e a confirmação do recebimento é registrada pela própria
+          escola. O Sonorum não intermedia esses valores. A escola é responsável por suas obrigações
+          fiscais e contratuais com os alunos.
         </p>
       </Section>
 
@@ -88,7 +90,7 @@ export default function TermsOfServicePage() {
 
       <Section title="7. Limitação de responsabilidade">
         <p>
-          O serviço é fornecido "no estado em que se encontra". Empenhamo-nos para mantê-lo disponível e
+          O serviço é fornecido “no estado em que se encontra”. Empenhamo-nos para mantê-lo disponível e
           seguro, mas não garantimos operação ininterrupta ou livre de erros. Na máxima extensão
           permitida em lei, o Sonorum não se responsabiliza por danos indiretos ou lucros cessantes
           decorrentes do uso da plataforma.
@@ -97,8 +99,8 @@ export default function TermsOfServicePage() {
 
       <Section title="8. Encerramento">
         <p>
-          Você pode encerrar sua conta a qualquer momento. Podemos suspender ou encerrar contas que
-          violem estes Termos. Após o encerramento, os dados são tratados conforme a Política de
+          Você pode encerrar sua conta a qualquer momento: professores e alunos pelo perfil, e a escola
+          pelo contato abaixo. Podemos suspender ou encerrar contas que violem estes Termos. Após o encerramento, os dados são tratados conforme a Política de
           Privacidade e as obrigações legais aplicáveis.
         </p>
       </Section>

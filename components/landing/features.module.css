@@ -1,0 +1,136 @@
+/* Recursos com rolagem presa: a faixa .pin é alta e o .sticky (título e
+   cartões) fica parado na tela enquanto ela passa. A rolagem escolhe a cena e
+   os cartões, empilhados, passam como um baralho; a frase de cada um entra com
+   um fade. */
+
+/* Cada cena ocupa metade de uma tela de rolagem; a última também, para dar
+   tempo de ler antes de a página seguir. */
+.pin { position: relative; height: calc(100svh + var(--chapters) * 50svh); }
+.sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 96px 0 clamp(20px, 4svh, 40px);
+}
+.title { flex: none; max-width: 760px; }
+
+/* ── Os cartões, empilhados ─────────────────────────────────────────────── */
+/* O baralho usa a altura que sobra embaixo do título (até 540px). Embaixo
+   fica uma folga para as bordas dos próximos cartões aparecerem. */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-height: 540px;
+  margin-top: clamp(20px, 4svh, 48px);
+}
+
+.scene {
+  --peek: 16px;
+  position: absolute;
+  inset: 0 0 calc(var(--peek) * 2);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(28px, 4vw, 64px);
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse 70% 60% at 90% 10%, #dcefe1, transparent 70%),
+    linear-gradient(160deg, #f7fbf8, #edf6f0);
+  border: 1px solid var(--sn-hairline);
+  box-shadow: 0 -1px 0 #fff inset, 0 24px 50px -36px #1c362e59;
+  transform-origin: 50% 100%;
+  transition: opacity .6s var(--sn-ease), transform .8s var(--sn-ease);
+}
+.scene[data-dark='true'] {
+  border: 0;
+  background:
+    radial-gradient(ellipse 60% 90% at 100% 0%, #50826a80, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 0% 100%, #11211c, transparent 60%),
+    var(--sn-ink);
+}
+
+/* A frase descreve a tela ao lado: tamanho de leitura, abaixo do título. */
+.phrase {
+  max-width: 21em;
+  font-size: clamp(1.2rem, .9rem + .9vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--sn-ink);
+  text-wrap: pretty;
+}
+.scene[data-dark='true'] .phrase { color: var(--sn-on-ink); }
+
+/* Linha e coluna do tamanho da área: a tela encolhida fica no centro. */
+.visual {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: 100%;
+  min-height: 0;
+}
+.visual > div { width: min(100%, 500px); }
+.scene:not([data-dark='true']) .visual > div {
+  background: #ffffffc7;
+  border-color: #ffffffe6;
+  box-shadow: inset 0 1px 0 #fff, 0 30px 60px -40px #1c362e66;
+}
+
+/* O cartão da frente aparece inteiro; os dois seguintes, só pela borda de
+   baixo. O que já passou sobe e some. */
+.scene[data-offset='0'] { z-index: 4; transform: none; }
+.scene[data-offset='1'] { z-index: 3; transform: translateY(var(--peek)) scale(.95); }
+.scene[data-offset='2'] { z-index: 2; transform: translateY(calc(var(--peek) * 2)) scale(.9); }
+.scene[data-offset='3'] { z-index: 1; transform: translateY(calc(var(--peek) * 2)) scale(.9); opacity: 0; }
+.scene[data-offset='-1'] { z-index: 5; transform: translateY(-28px) scale(1.02); opacity: 0; pointer-events: none; }
+/* Os de trás ficam um tom mais escuros, para a borda se destacar do fundo. */
+.scene:not([data-dark='true'])[data-offset='1'] { background: #e3efe7; border-color: #d3e4d9; }
+.scene:not([data-dark='true'])[data-offset='2'] { background: #d6e7dc; border-color: #c6dccd; }
+/* O escuro, lá atrás, fica num verde médio: a borda avisa que ele vem sem
+   pesar embaixo do cartão claro. */
+.scene[data-dark='true'][data-offset='2'] { background: #5f7f72; }
+
+/* Atrás, o conteúdo some: só a borda do cartão fica à vista. Na frente, a
+   frase entra primeiro e a tela logo depois. */
+.scene > * { transition: opacity .45s var(--sn-ease); }
+.scene:not([data-offset='0']) > * { opacity: 0; }
+.scene[data-offset='0'] > .phrase { transition-delay: .15s; }
+.scene[data-offset='0'] > .visual { transition-delay: .25s; }
+
+/* Reduzir movimento: nada desliza nem cresce. O cartão que sai se dissolve
+   em cima do próximo, que já está no lugar. */
+@media (prefers-reduced-motion: reduce) {
+  .scene { transition: opacity .5s var(--sn-ease); }
+  .scene[data-offset='-1'] { transform: none; }
+}
+
+/* ── Notebook baixo: título menor para sobrar altura para o cartão ──────── */
+@media (max-height: 800px) and (min-width: 960px) {
+  .sticky .title { font-size: clamp(2rem, 1.2rem + 2.2vw, 2.9rem); }
+}
+
+/* ── Celular e tablet: no cartão, a frase em cima e a tela embaixo ──────── */
+@media (max-width: 959px) {
+  .sticky { padding: 84px 0 16px; }
+  .sticky .title { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem); }
+  .stage { min-height: 280px; max-height: none; margin-top: 16px; }
+  .scene {
+    --peek: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    padding: clamp(18px, 5vw, 28px);
+    border-radius: 28px;
+  }
+  .phrase { max-width: none; font-size: 1.08rem; line-height: 1.4; }
+}
+@media (max-width: 520px) {
+  /* A janela de remarcar fica por cima da agenda: abre espaço para ela. */
+  .scene[data-scene='agenda'] .visual > div { padding-bottom: 116px; }
+}

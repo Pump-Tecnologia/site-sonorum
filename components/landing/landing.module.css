@@ -1,0 +1,147 @@
+/* Landing oficial do Sonorum: mesmo visual do app e da página de lançamento.
+   Verde da marca, menta, superfícies de vidro e só Figtree. Tokens --sn-* em
+   app/globals.css. */
+
+.shell {
+  --text-hero: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+  --text-h2: clamp(2rem, 1.25rem + 2.8vw, 3.6rem);
+  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --space-section: clamp(5rem, 3.4rem + 6vw, 10rem);
+  --gutter: clamp(20px, 4vw, 40px);
+  --max: 1180px;
+
+  min-height: 100svh;
+  color: var(--sn-ink);
+  background: #fff;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.container { width: 100%; max-width: calc(var(--max) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); }
+
+.glass {
+  background: var(--sn-glass);
+  border: var(--sn-glass-border);
+  box-shadow: var(--sn-glass-shadow);
+  -webkit-backdrop-filter: var(--sn-glass-blur);
+  backdrop-filter: var(--sn-glass-blur);
+}
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Botões ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 0 22px; border-radius: var(--sn-radius-pill);
+  font-size: 15px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+  transition: background .2s var(--sn-ease), color .2s, transform .2s var(--sn-ease), box-shadow .2s;
+}
+.btn svg { transition: transform .25s var(--sn-ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 2px solid var(--sn-green); outline-offset: 3px; }
+.btnPrimary { color: var(--sn-on-ink); background: var(--sn-ink); box-shadow: 0 14px 30px -14px #1c362e99; }
+.btnPrimary:hover { background: var(--sn-ink-strong); box-shadow: 0 18px 36px -14px #1c362eb3; }
+.btnSoft { color: var(--sn-ink); background: var(--sn-mint-soft); }
+.btnSoft:hover { background: var(--sn-mint-hover); }
+.btnMint { color: var(--sn-ink-strong); background: var(--sn-mint); }
+.btnMint:hover { background: #95d6ae; }
+.btnGhostOnInk { color: var(--sn-on-ink); background: #ffffff14; border: 1px solid #ffffff2e; }
+.btnGhostOnInk:hover { background: #ffffff24; }
+.btnMint:focus-visible, .btnGhostOnInk:focus-visible { outline-color: var(--sn-mint); }
+
+/* ── Cabeçalho ───────────────────────────────────────────────────────────── */
+.header { position: sticky; top: 12px; z-index: 50; margin-top: 12px; }
+.headerBar {
+  display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 10px 0 18px;
+  border-radius: var(--sn-radius-pill);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600; letter-spacing: -0.04em; color: var(--sn-ink); border-radius: 12px; }
+.brand img { width: 30px; height: 30px; object-fit: contain; }
+.brandDot { color: var(--sn-mint); }
+.brand:focus-visible { outline: 2px solid var(--sn-green); outline-offset: 4px; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { padding: 9px 14px; border-radius: var(--sn-radius-pill); font-size: 14.5px; color: var(--sn-ink-soft); transition: background .2s, color .2s; }
+.nav a:hover { color: var(--sn-ink); background: #ffffffb3; }
+.nav a:focus-visible, .login:focus-visible, .menuButton:focus-visible { outline: 2px solid var(--sn-green); outline-offset: 2px; }
+.actions { display: flex; align-items: center; gap: 6px; }
+.login { padding: 9px 14px; border-radius: var(--sn-radius-pill); font-size: 14.5px; font-weight: 600; color: var(--sn-ink); }
+.login:hover { background: #ffffffb3; }
+.actions .btn { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
+.menuButton { display: none; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--sn-ink); background: var(--sn-mint-soft); cursor: pointer; }
+.menuPanel { display: none; }
+
+@media (max-width: 959px) {
+  .nav, .actions .login { display: none; }
+  .actions { margin-left: auto; }
+  .menuButton { display: grid; }
+  .menuPanel[data-open='true'] {
+    display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding: 12px;
+    border-radius: var(--sn-radius-xl); animation: drop .22s var(--sn-ease) both;
+  }
+  .menuPanel a { padding: 14px 16px; border-radius: var(--sn-radius-md); font-size: 17px; color: var(--sn-ink); }
+  .menuPanel a:hover, .menuPanel a:focus-visible { background: #ffffffb3; outline: none; }
+  .menuPanel .btn { margin-top: 6px; justify-content: center; }
+  .menuPanel a.btnPrimary, .menuPanel a.btnPrimary:hover { color: var(--sn-on-ink); background: var(--sn-ink); }
+}
+@media (max-width: 520px) {
+  .headerBar { height: 60px; padding-left: 16px; gap: 12px; }
+  .actions .btn { display: none; }
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ── Topo (hero) ─────────────────────────────────────────────────────────── */
+.hero { position: relative; padding: clamp(48px, 4vw + 24px, 96px) 0 clamp(56px, 6vw, 112px); isolation: isolate; }
+.hero::before {
+  content: ''; position: absolute; inset: -140px 0 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 55% at 88% 38%, #dcefe1 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 4% 20%, #f0f8f2 0%, transparent 70%);
+}
+.heroGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 4vw, 64px); }
+.heroTitle { font-size: var(--text-hero); font-weight: 600; line-height: .98; letter-spacing: -0.055em; color: var(--sn-ink); text-wrap: balance; }
+.heroTitle span { display: block; font-weight: 400; color: var(--sn-green); }
+.heroLead { max-width: 30rem; margin-top: 28px; font-size: var(--text-lead); line-height: 1.6; color: var(--sn-text-muted); text-wrap: pretty; }
+.heroCtas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.heroNote { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--sn-text-subtle); }
+.heroNote svg { color: var(--sn-green); }
+
+@media (max-width: 1023px) {
+  .heroGrid { grid-template-columns: 1fr; }
+  .hero .staff { left: 0; top: 64%; }
+  .heroCopy { max-width: 640px; }
+}
+
+/* Pauta musical: cinco linhas finas atrás do visual do topo. */
+.staff { position: absolute; left: 40%; right: 0; top: 50%; z-index: -1; display: grid; gap: 14px; opacity: .55; pointer-events: none; }
+.staff span { height: 1px; background: linear-gradient(90deg, transparent, #7cc99b66 18%, #7cc99b66 82%, transparent); }
+
+/* ── Cabeçalho de seção ──────────────────────────────────────────────────── */
+.section { padding-block: var(--space-section); }
+.sectionTight { padding-block: calc(var(--space-section) * .6); }
+.sectionHead { max-width: 760px; }
+.sectionHeadCenter { margin-inline: auto; text-align: center; }
+.h2 { font-size: var(--text-h2); font-weight: 600; line-height: 1.04; letter-spacing: -0.045em; color: var(--sn-ink); text-wrap: balance; }
+.h2 span { font-weight: 400; color: var(--sn-green); }
+.lead { margin-top: 20px; font-size: var(--text-lead); line-height: 1.6; color: var(--sn-text-muted); text-wrap: pretty; }
+.sectionHeadCenter .lead { margin-inline: auto; max-width: 600px; }
+
+/* ── Transições ao rolar (só onde o navegador suporta) ──────────────────────
+   Cada bloco entra quando chega na tela. Quem ligou "Reduzir movimento" no
+   aparelho vê as mesmas entradas, na mesma hora, só com fade: nada desliza
+   nem cresce. As outras seções seguem a mesma regra. */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+.heroCopy > * { animation: enter .8s var(--sn-ease) both; }
+.heroCopy > :nth-child(2) { animation-delay: .06s; }
+.heroCopy > :nth-child(3) { animation-delay: .12s; }
+.heroCopy > :nth-child(4) { animation-delay: .18s; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .heroCopy > * { animation-name: appear; }
+  .btn, .btn svg { transition: none; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Sem "to": termina na opacidade que o elemento já tem. */
+@keyframes appear { from { opacity: 0; } }
