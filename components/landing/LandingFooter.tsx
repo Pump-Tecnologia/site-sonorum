@@ -5,6 +5,7 @@ import f from './footer.module.css'
 import { IconInstagram } from './icons'
 import styles from './landing.module.css'
 import { INSTAGRAM_URL } from './links'
+import { COMPANY } from '@/lib/company'
 
 // Rodapé de todas as páginas do site: duas linhas, sem colunas. Entrar e criar
 // conta já estão no cabeçalho, que fica sempre à vista.
@@ -40,7 +41,7 @@ export function LandingFooter() {
         </div>
 
         <div className={f.bottom}>
-          <p>© {new Date().getFullYear()} Sonorum</p>
+          <p>© {new Date().getFullYear()} {COMPANY.legalName}, CNPJ {COMPANY.cnpj}</p>
           <ul className={f.legal}>
             {LEGAL.map((link) => (
               <li key={link.href}><Link href={link.href}>{link.label}</Link></li>

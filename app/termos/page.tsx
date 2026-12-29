@@ -1,12 +1,14 @@
 import Link from 'next/link'
 
+import { COMPANY } from '@/lib/company'
+
 export const metadata = {
   title: { absolute: 'Termos de Serviço do Sonorum' },
   description: 'Termos e condições de uso da plataforma Sonorum.',
   alternates: { canonical: '/termos' },
 }
 
-const UPDATED = '3 de dezembro de 2026'
+const UPDATED = '29 de dezembro de 2026'
 const CONTACT = 'contato@sonorum.com.br'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -31,6 +33,10 @@ export default function TermsOfServicePage() {
           Estes Termos regem o uso do Sonorum, uma plataforma de gestão para escolas de música e professores autônomos
           (agenda de aulas, alunos, professores, planos, cobranças e integrações). Ao criar uma conta
           ou usar a plataforma, você concorda com estes Termos.
+        </p>
+        <p className="mt-3">
+          O Sonorum é oferecido pela {COMPANY.legalName}, inscrita no CNPJ sob o nº {COMPANY.cnpj}, com
+          sede na {COMPANY.address}.
         </p>
       </div>
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { INSTAGRAM_URL } from '@/components/landing/links'
 import type { PostMeta } from '@/lib/blog'
+import { COMPANY } from '@/lib/company'
 import { SITE_URL } from '@/lib/site'
 
 // Tudo o que o Google e as redes sociais leem de cada página: título, descrição,
@@ -73,6 +74,8 @@ export function organizationJsonLd() {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
+    legalName: COMPANY.legalName,
+    taxID: COMPANY.cnpj,
     url: absoluteUrl('/'),
     logo: absoluteUrl(LOGO_PATH),
     sameAs: [INSTAGRAM_URL],

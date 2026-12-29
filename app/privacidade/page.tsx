@@ -1,12 +1,14 @@
 import Link from 'next/link'
 
+import { COMPANY } from '@/lib/company'
+
 export const metadata = {
   title: { absolute: 'Política de Privacidade do Sonorum' },
   description: 'Como o Sonorum coleta, usa e protege os dados, incluindo a integração com o Google Calendar.',
   alternates: { canonical: '/privacidade' },
 }
 
-const UPDATED = '3 de dezembro de 2026'
+const UPDATED = '29 de dezembro de 2026'
 const CONTACT = 'contato@sonorum.com.br'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -32,6 +34,10 @@ export default function PrivacyPolicyPage() {
           aulas, alunos, professores, planos e cobranças). Esta política explica quais dados tratamos, com que
           finalidade, como os protegemos e quais são os seus direitos. Tratamos dados pessoais de
           acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+        </p>
+        <p className="mt-3">
+          Esta política é da {COMPANY.legalName}, empresa que opera o Sonorum, inscrita no CNPJ sob o
+          nº {COMPANY.cnpj}, com sede na {COMPANY.address}.
         </p>
       </div>
 
