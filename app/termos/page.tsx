@@ -69,7 +69,19 @@ export default function TermsOfServicePage() {
       <Section title="4. Pagamentos">
         <p>
           Os planos pagos da plataforma são cobrados conforme apresentado no momento da contratação, com
-          o pagamento processado pela Asaas. As cobranças que a escola faz aos seus alunos ocorrem entre a
+          o pagamento processado pela Asaas.
+        </p>
+        <p>
+          <strong className="text-ink">Plano anual.</strong> A escola contrata 12 meses de uso e paga à
+          vista ou em até 12 parcelas no cartão de crédito. Se desistir em até 30 dias depois do
+          pagamento, devolvemos o valor integral. Depois desse prazo, o cancelamento não gera devolução
+          proporcional: o plano segue ativo até o fim dos 12 meses, e as parcelas já lançadas no cartão
+          continuam na fatura. O plano anual não renova sozinho. Antes do fim dos 12 meses, avisamos a
+          escola e oferecemos a renovação. Sem renovação, a conta passa para os limites do plano
+          gratuito.
+        </p>
+        <p>
+          As cobranças que a escola faz aos seus alunos ocorrem entre a
           escola e o aluno: <strong className="text-ink">o pagamento é recebido diretamente pela escola</strong>,
           por PIX na chave que ela configurar, e a confirmação do recebimento é registrada pela própria
           escola. O Sonorum não intermedia esses valores. A escola é responsável por suas obrigações
@@ -106,7 +118,8 @@ export default function TermsOfServicePage() {
       <Section title="8. Encerramento">
         <p>
           Você pode encerrar sua conta a qualquer momento: professores e alunos pelo perfil, e a escola
-          pelo contato abaixo. Podemos suspender ou encerrar contas que violem estes Termos. Após o encerramento, os dados são tratados conforme a Política de
+          pelo contato abaixo. No plano anual, o cancelamento segue a regra da seção 4. Podemos
+          suspender ou encerrar contas que violem estes Termos. Após o encerramento, os dados são tratados conforme a Política de
           Privacidade e as obrigações legais aplicáveis.
         </p>
       </Section>

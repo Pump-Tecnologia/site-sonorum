@@ -25,7 +25,7 @@ const SCHOOL: Plan[] = [
     features: ['Até 5 alunos', 'Agenda e portal do aluno', 'Biblioteca de materiais'],
   },
   {
-    name: 'Profissional', price: '99',
+    name: 'Profissional', price: '149',
     cta: 'Assinar o Profissional', href: subscribeUrl('professional'), featured: true,
     features: [
       'Tudo do Essencial',
@@ -48,7 +48,7 @@ const SOLO: Plan[] = [
     features: ['Até 5 alunos', 'Agenda e portal do aluno', 'Biblioteca de materiais'],
   },
   {
-    name: 'Solo', price: '49', cents: ',90',
+    name: 'Solo', price: '79',
     cta: 'Assinar o Solo', href: subscribeUrl('solo'),
     features: ['Alunos sem limite', 'Agenda e portal do aluno', 'Mensalidades e cobranças', 'Biblioteca de materiais'],
   },
