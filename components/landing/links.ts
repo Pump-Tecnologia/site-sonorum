@@ -9,7 +9,7 @@ export type PaidPlan = 'professional' | 'premium' | 'solo' | 'solo_pro'
 
 // Venda dos planos pagos. Acompanha PAID_PLANS_ENABLED do app
 // (lib/constants/plans.ts no sonorum-app): os dois mudam juntos.
-export const PAID_PLANS_ENABLED: boolean = false
+export const PAID_PLANS_ENABLED: boolean = true
 
 // Leva ao cadastro já com o plano escolhido; com a venda aberta, o app segue
 // direto para o pagamento desse plano.
