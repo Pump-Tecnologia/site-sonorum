@@ -11,7 +11,7 @@ import { SITE_URL } from '@/lib/site'
 export const SITE_NAME = 'Sonorum'
 export const SITE_TITLE = 'Sonorum: gestão para escolas de música e professores'
 export const SITE_DESCRIPTION =
-  'Agenda, alunos, material da aula e mensalidades num lugar só, para escolas de música e para quem dá aula sozinho. Comece grátis, sem cartão de crédito.'
+  'Agenda, alunos, material da aula e mensalidades num lugar só, para escolas de música e para quem dá aula sozinho. Sem fidelidade e com 7 dias de garantia.'
 export const BLOG_TITLE = 'Blog do Sonorum: gestão de escola de música'
 export const BLOG_DESCRIPTION =
   'Guias práticos sobre agenda, mensalidade, inadimplência, retenção e captação de alunos para escolas de música e professores particulares.'

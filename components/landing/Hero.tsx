@@ -1,7 +1,7 @@
 import { HeroVideo } from './HeroVideo'
 import { IconArrowRight, IconCheck } from './icons'
 import styles from './landing.module.css'
-import { REGISTER_URL } from './links'
+import { contactUrl } from './links'
 
 export function Hero() {
   return (
@@ -17,12 +17,14 @@ export function Hero() {
             sozinho.
           </p>
           <div className={styles.heroCtas}>
-            <a href={REGISTER_URL} className={`${styles.btn} ${styles.btnPrimary}`}>
-              Criar conta grátis <IconArrowRight size={18} />
+            <a href="#planos" className={`${styles.btn} ${styles.btnPrimary}`}>
+              Ver os planos <IconArrowRight size={18} />
             </a>
-            <a href="#planos" className={`${styles.btn} ${styles.btnSoft}`}>Ver os planos</a>
+            <a href={contactUrl()} target="_blank" rel="noopener noreferrer" className={`${styles.btn} ${styles.btnSoft}`}>
+              Falar com a gente
+            </a>
           </div>
-          <p className={styles.heroNote}><IconCheck size={18} />Comece grátis, sem cartão de crédito.</p>
+          <p className={styles.heroNote}><IconCheck size={18} />Sem fidelidade e com 7 dias de garantia.</p>
         </div>
         <HeroVideo />
       </div>

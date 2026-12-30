@@ -72,13 +72,19 @@ export default function TermsOfServicePage() {
           o pagamento processado pela Asaas.
         </p>
         <p>
+          <strong className="text-ink">Plano mensal.</strong> A cobrança se repete todo mês até o
+          cancelamento. Se desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor
+          integral. Depois desse prazo, o cancelamento vale a partir da cobrança seguinte: o mês já pago
+          não gera devolução proporcional, e o plano segue ativo até o fim dele.
+        </p>
+        <p>
           <strong className="text-ink">Plano anual.</strong> A escola contrata 12 meses de uso e paga à
           vista ou em até 12 parcelas no cartão de crédito. Se desistir em até 30 dias depois do
           pagamento, devolvemos o valor integral. Depois desse prazo, o cancelamento não gera devolução
           proporcional: o plano segue ativo até o fim dos 12 meses, e as parcelas já lançadas no cartão
           continuam na fatura. O plano anual não renova sozinho. Antes do fim dos 12 meses, avisamos a
-          escola e oferecemos a renovação. Sem renovação, a conta passa para os limites do plano
-          gratuito.
+          escola e oferecemos a renovação. Sem renovação, o acesso fica suspenso até uma nova
+          assinatura.
         </p>
         <p>
           As cobranças que a escola faz aos seus alunos ocorrem entre a
@@ -118,7 +124,7 @@ export default function TermsOfServicePage() {
       <Section title="8. Encerramento">
         <p>
           Você pode encerrar sua conta a qualquer momento: professores e alunos pelo perfil, e a escola
-          pelo contato abaixo. No plano anual, o cancelamento segue a regra da seção 4. Podemos
+          pelo contato abaixo. Nos planos pagos, o cancelamento segue as regras da seção 4. Podemos
           suspender ou encerrar contas que violem estes Termos. Após o encerramento, os dados são tratados conforme a Política de
           Privacidade e as obrigações legais aplicáveis.
         </p>

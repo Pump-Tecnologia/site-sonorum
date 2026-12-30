@@ -1,11 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import c from './finalCta.module.css'
 import { IconArrowRight } from './icons'
 import styles from './landing.module.css'
-import { REGISTER_URL } from './links'
 
 // Chamada final: uma faixa de menta de ponta a ponta. As duas frases do título
 // chegam de lados opostos e se encontram quando a faixa entra na tela. O botão
@@ -46,10 +46,10 @@ export function FinalCta() {
           <span className={c.second}>No seu ritmo.</span>
         </h2>
         <div className={c.action}>
-          <a href={REGISTER_URL} className={`${styles.btn} ${styles.btnPrimary} ${c.button}`}>
-            Criar conta grátis <IconArrowRight size={18} />
-          </a>
-          <p className={c.note}>Comece grátis, sem cartão de crédito.</p>
+          <Link href="/#planos" className={`${styles.btn} ${styles.btnPrimary} ${c.button}`}>
+            Ver os planos <IconArrowRight size={18} />
+          </Link>
+          <p className={c.note}>Sem fidelidade e com 7 dias de garantia.</p>
         </div>
       </div>
     </section>

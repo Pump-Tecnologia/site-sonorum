@@ -4,7 +4,7 @@ import { useId, useRef, useState } from 'react'
 
 import { IconArrowRight, IconCheck } from './icons'
 import styles from './landing.module.css'
-import { contactUrl, PAID_PLANS_ENABLED, REGISTER_URL, subscribeUrl } from './links'
+import { contactUrl, PAID_PLANS_ENABLED, subscribeUrl } from './links'
 import p from './pricing.module.css'
 
 type Plan = {
@@ -20,16 +20,12 @@ type Plan = {
 // Preços e recursos iguais aos do app (lib/constants/plans.ts no sonorum-app).
 const SCHOOL: Plan[] = [
   {
-    name: 'Essencial', price: '0',
-    cta: 'Começar grátis', href: REGISTER_URL,
-    features: ['Até 5 alunos', 'Agenda e portal do aluno', 'Biblioteca de materiais'],
-  },
-  {
     name: 'Profissional', price: '149',
     cta: 'Assinar o Profissional', href: subscribeUrl('professional'), featured: true,
     features: [
-      'Tudo do Essencial',
       'Alunos e professores sem limite',
+      'Agenda e portal do aluno',
+      'Biblioteca de materiais',
       'Mensalidades e cobranças',
       'Relatório da aula enviado ao aluno',
     ],
@@ -42,11 +38,6 @@ const SCHOOL: Plan[] = [
 ]
 
 const SOLO: Plan[] = [
-  {
-    name: 'Solo Essencial', price: '0',
-    cta: 'Começar grátis', href: subscribeUrl('solo_free'),
-    features: ['Até 5 alunos', 'Agenda e portal do aluno', 'Biblioteca de materiais'],
-  },
   {
     name: 'Solo', price: '79',
     cta: 'Assinar o Solo', href: subscribeUrl('solo'),
@@ -68,7 +59,7 @@ const TABS = [
 // o que vem no plano no meio e o botão à direita. Os preços ficam um embaixo do
 // outro, então dá para comparar só correndo o olho pela coluna.
 function PlanRow({ plan }: { plan: Plan }) {
-  const isClosed = !PAID_PLANS_ENABLED && plan.price !== '0'
+  const isClosed = !PAID_PLANS_ENABLED
 
   return (
     <article className={`${p.row} ${plan.featured ? p.featured : ''}`}>
@@ -115,8 +106,8 @@ export function Pricing() {
             <h2 id="planos-title" className={`${styles.h2} ${styles.reveal}`}>Escolha o ritmo <span>da sua escola.</span></h2>
             <p className={`${p.lead} ${styles.reveal}`}>
               {PAID_PLANS_ENABLED
-                ? 'Sem fidelidade. Comece grátis e mude de plano quando quiser.'
-                : 'Comece grátis hoje. Os planos pagos abrem em breve, sem fidelidade.'}
+                ? 'Sem fidelidade e com 7 dias de garantia. Mude de plano quando quiser.'
+                : 'Os planos abrem em breve, sem fidelidade.'}
             </p>
           </div>
           <div className={`${p.switch} ${styles.reveal}`} role="tablist" aria-label="Tipo de conta">

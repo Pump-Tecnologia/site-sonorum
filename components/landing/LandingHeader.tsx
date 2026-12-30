@@ -6,7 +6,7 @@ import { useEffect, useId, useState } from 'react'
 
 import { IconClose, IconMenu } from './icons'
 import styles from './landing.module.css'
-import { LOGIN_URL, REGISTER_URL } from './links'
+import { LOGIN_URL } from './links'
 
 const NAV = [
   { href: '/#recursos', label: 'Recursos' },
@@ -45,7 +45,7 @@ export function LandingHeader() {
 
           <div className={styles.actions}>
             <a href={LOGIN_URL} className={styles.login}>Entrar</a>
-            <a href={REGISTER_URL} className={`${styles.btn} ${styles.btnPrimary}`}>Criar conta grátis</a>
+            <Link href="/#planos" className={`${styles.btn} ${styles.btnPrimary}`}>Ver os planos</Link>
             <button
               type="button"
               className={styles.menuButton}
@@ -62,7 +62,7 @@ export function LandingHeader() {
         <nav id={panelId} className={`${styles.menuPanel} ${styles.glass}`} data-open={open} aria-label="Menu">
           {NAV.map((item) => <Link key={item.href} href={item.href} onClick={close}>{item.label}</Link>)}
           <a href={LOGIN_URL} onClick={close}>Entrar</a>
-          <a href={REGISTER_URL} className={`${styles.btn} ${styles.btnPrimary}`} onClick={close}>Criar conta grátis</a>
+          <Link href="/#planos" className={`${styles.btn} ${styles.btnPrimary}`} onClick={close}>Ver os planos</Link>
         </nav>
       </div>
     </header>

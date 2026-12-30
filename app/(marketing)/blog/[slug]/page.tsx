@@ -13,7 +13,6 @@ import { ReadingProgress } from '@/components/blog/ReadingProgress'
 import { FinalCta } from '@/components/landing/FinalCta'
 import { IconArrowRight, IconChevronRight } from '@/components/landing/icons'
 import landing from '@/components/landing/landing.module.css'
-import { REGISTER_URL } from '@/components/landing/links'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { extractHeadings, getAllPosts, getPostBySlug, getRelatedPosts, headingId } from '@/lib/blog'
 import { blogPostingJsonLd, breadcrumbJsonLd, postMetadata } from '@/lib/seo'
@@ -123,10 +122,10 @@ export default async function PostPage({ params }: Props) {
               <ArticleToc headings={headings} />
               <div className={b.cta}>
                 <p className={b.ctaTitle}>Organize sua escola no Sonorum</p>
-                <p className={b.ctaText}>Agenda, alunos e mensalidades num lugar só. Comece grátis, sem cartão de crédito.</p>
-                <a href={REGISTER_URL} className={`${landing.btn} ${landing.btnMint} ${b.ctaButton}`}>
-                  Criar conta grátis <IconArrowRight size={18} />
-                </a>
+                <p className={b.ctaText}>Agenda, alunos e mensalidades num lugar só, sem fidelidade e com 7 dias de garantia.</p>
+                <Link href="/#planos" className={`${landing.btn} ${landing.btnMint} ${b.ctaButton}`}>
+                  Ver os planos <IconArrowRight size={18} />
+                </Link>
               </div>
             </aside>
           </div>

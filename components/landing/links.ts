@@ -13,7 +13,7 @@ export const PAID_PLANS_ENABLED: boolean = true
 
 // Leva ao cadastro já com o plano escolhido; com a venda aberta, o app segue
 // direto para o pagamento desse plano.
-export function subscribeUrl(plan: PaidPlan | 'solo_free'): string {
+export function subscribeUrl(plan: PaidPlan): string {
   return appUrl(`/register?plan=${plan}`)
 }
 
